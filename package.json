@@ -1,0 +1,15 @@
+{
+  "name": "student-registration",
+  "version": "1.0.0",
+  "description": "MySQL-backed student registration backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.1",
+    "express": "^4.19.2",
+    "mysql2": "^3.3.7"
+  }
+}

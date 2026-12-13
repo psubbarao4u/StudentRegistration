@@ -1,0 +1,10 @@
+MySQL
+YourNewSecurePassword123!
+
+
+Start the app once from the project folder:
+npm start
+Then open:
+http://localhost:3000/
+
+Password123

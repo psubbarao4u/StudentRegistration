@@ -1,0 +1,29 @@
+*{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+body{background:#f6f8fb;padding:24px;transition:background 0.3s ease}
+.container{max-width:620px;margin:0 auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,0.06);transition:background 0.3s ease,box-shadow 0.3s ease}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{margin:0;flex:1;text-align:center}
+.row{margin-bottom:12px}
+label{display:block;font-weight:600;margin-bottom:6px;transition:color 0.3s ease}
+input[type="text"],input[type="email"],input[type="tel"],input[type="password"],input[type="date"],select,textarea{width:100%;padding:8px;border:1px solid #ccd0d7;border-radius:4px;background:#fff;color:#000;transition:background 0.3s ease,border-color 0.3s ease,color 0.3s ease}
+.inline label{margin-right:12px;font-weight:400}
+.error{color:#b00020;font-size:13px;height:16px;margin-top:4px}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+button{padding:8px 14px;border-radius:6px;border:none;cursor:pointer}
+button[type="submit"]{background:#0078d4;color:#fff}
+button[type="reset"]{background:#e1e4e8}
+.theme-toggle{background:#f0f0f0;border:1px solid #ccc;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:18px;transition:background 0.3s ease}
+.theme-toggle:hover{background:#e0e0e0}
+.form-message{margin-top:12px;font-weight:600}
+.form-message.success{color:green}
+.form-message.error{color:#b00020}
+
+/* Dark theme */
+body.dark-theme{background:#1a1a1a;color:#e0e0e0}
+body.dark-theme .container{background:#2d2d2d;box-shadow:0 4px 18px rgba(0,0,0,0.3)}
+body.dark-theme h1,body.dark-theme label{color:#e0e0e0}
+body.dark-theme input[type="text"],body.dark-theme input[type="email"],body.dark-theme input[type="tel"],body.dark-theme input[type="password"],body.dark-theme input[type="date"],body.dark-theme select,body.dark-theme textarea{background:#1a1a1a;border-color:#555;color:#e0e0e0}
+body.dark-theme input[type="text"]:focus,body.dark-theme input[type="email"]:focus,body.dark-theme input[type="tel"]:focus,body.dark-theme input[type="password"]:focus,body.dark-theme input[type="date"]:focus,body.dark-theme select:focus,body.dark-theme textarea:focus{border-color:#0078d4;outline:none}
+body.dark-theme button[type="reset"]{background:#404040;color:#e0e0e0}
+body.dark-theme .theme-toggle{background:#404040;border-color:#555;color:#e0e0e0}
+body.dark-theme .theme-toggle:hover{background:#505050}

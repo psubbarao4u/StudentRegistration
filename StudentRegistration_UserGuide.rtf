@@ -1,0 +1,92 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Arial;}{\f1 Calibri;}}
+{\colortbl;\red0\green0\blue0;\red176\green0\blue32;\red0\green120\blue212;}
+\fs24\f1
+\b Student Registration – User Guide \b0\par
+\par
+This guide explains each field in the registration form, how to enter valid information, and how features like Dark Mode and Google Address Autocomplete work.\par
+\par
+\b How to Use the Form\b0\par
+• Open index.html in your browser.\par
+• Fill out all fields marked with * (required).\par
+• Fix any red error messages shown under fields.\par
+• Click "Register" to submit (demo only; no server submission).\par
+• Use the moon/sun button to toggle light/dark theme. Your choice is remembered.\par
+\par
+\b Field-by-Field Help\b0\par
+\par
+\b 1. First name *\b0\par
+• Enter at least 2 letters (e.g., Priya, John).\par
+\par
+\b 2. Last name *\b0\par
+• Enter at least 2 letters (e.g., Kumar, Smith).\par
+\par
+\b 3. Email *\b0\par
+• Must look like name@domain.com (e.g., student@example.edu).\par
+\par
+\b 4. Phone (10 digits) *\b0\par
+• Enter exactly 10 digits (no spaces, no country code). Example: 4085551234.\par
+\par
+\b 5. Date of birth *\b0\par
+• Select your birth date; must be at least 16 years old.\par
+\par
+\b 6. Gender *\b0\par
+• Choose one: Male, Female, Other.\par
+\par
+\b 7. Roll number (format SR-1234) *\b0\par
+• Must start with "SR-" followed by 4 digits (e.g., SR-0421).\par
+\par
+\b 8. Course *\b0\par
+• Choose one course from the list.\par
+\par
+\b 9. Country *\b0\par
+• Pick your country. If you select "United States", extra rules apply for address fields.\par
+\par
+\b 10. Password *\b0\par
+• At least 8 characters, including one uppercase letter, one lowercase letter, and one number.\par
+\par
+\b 11. Confirm password *\b0\par
+• Must exactly match your Password.\par
+\par
+\b 12. Profile photo (optional)\b0\par
+• Supported types: JPG, PNG, GIF, WebP; Max size: 2 MB.\par
+\par
+\b 13. Address (with Autocomplete)\b0\par
+• Start typing; suggestions appear from Google Places (if enabled).\par
+• Select a suggestion to auto-fill the formatted address.\par
+• For US addresses, include a street number (e.g., 123 Main St). Very short entries will be flagged.\par
+\par
+\b 14. City (auto-filled when possible)\b0\par
+• Required if Country is "United States". May auto-fill after selecting a suggestion.\par
+\par
+\b 15. State / Province (auto-filled when possible)\b0\par
+• For US, use the 2-letter state code (e.g., CA, NY). Required when Country is "United States".\par
+\par
+\b 16. Postal / ZIP Code (auto-filled when possible)\b0\par
+• For US, use formats: 12345 or 12345-6789. Required when Country is "United States".\par
+• For other countries, very short postal codes may be flagged.\par
+\par
+\b Google Address Autocomplete (Places)\b0\par
+• The form can use Google Places Autocomplete to help complete addresses, especially in the USA.\par
+• Changing Country biases results to that country (e.g., US addresses when "United States" is selected).\par
+• If the Google API isn’t loaded, you can still type the address manually.\par
+\par
+\b Enabling the API (for administrators)\b0\par
+• In index.html, load the Maps JavaScript API with the Places library:\par
+  https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places\par
+• Replace YOUR_GOOGLE_MAPS_API_KEY with a valid key.\par
+• In Google Cloud Console: enable "Maps JavaScript API" and "Places API"; restrict your key to allowed referrers/APIs.\par
+\par
+\b Dark Mode\b0\par
+• Click the \u127769? (moon) or \u9728? (sun) button to toggle themes.\par
+• Your theme preference is saved and persists across reloads.\par
+\par
+\b Troubleshooting\b0\par
+• "Please fix the errors above": Correct the fields with red messages.\par
+• No address suggestions: The API key may be missing or restricted; you can manually enter the address.\par
+• ZIP/state required: These are mandatory only when Country is "United States".\par
+\par
+\b Privacy Note\b0\par
+• This demo validates in the browser and logs submitted values to the console for demonstration.\par
+• Avoid entering sensitive information unless you trust the environment.\par
+}

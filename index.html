@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <h1>Student Registration</h1>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+    <form id="regForm" novalidate>
+      <div class="row">
+        <label for="firstName">First name *</label>
+        <input id="firstName" name="firstName" type="text" required minlength="2" />
+        <div class="error" id="firstNameError"></div>
+      </div>
+
+      <div class="row">
+        <label for="lastName">Last name *</label>
+        <input id="lastName" name="lastName" type="text" required minlength="2" />
+        <div class="error" id="lastNameError"></div>
+      </div>
+
+      <div class="row">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required />
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="row">
+        <label for="phone">Phone (10 digits) *</label>
+        <input id="phone" name="phone" type="tel" required pattern="\\d{10}" />
+        <div class="error" id="phoneError"></div>
+      </div>
+
+      <div class="row">
+        <label for="dob">Date of birth *</label>
+        <input id="dob" name="dob" type="date" required />
+        <div class="error" id="dobError"></div>
+      </div>
+
+      <div class="row">
+        <label>Gender *</label>
+        <div class="inline">
+          <label><input type="radio" name="gender" value="Male" required /> Male</label>
+          <label><input type="radio" name="gender" value="Female" /> Female</label>
+          <label><input type="radio" name="gender" value="Other" /> Other</label>
+        </div>
+        <div class="error" id="genderError"></div>
+      </div>
+
+      <div class="row">
+        <label for="roll">Roll number (format SR-1234) *</label>
+        <input id="roll" name="roll" type="text" required pattern="SR-\\d{4}" />
+        <div class="error" id="rollError"></div>
+      </div>
+
+      <div class="row">
+        <label for="course">Course *</label>
+        <select id="course" name="course" required>
+          <option value="">-- choose --</option>
+          <option>Computer Science</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Biology</option>
+        </select>
+        <div class="error" id="courseError"></div>
+      </div>
+
+      <div class="row">
+        <label for="country">Country *</label>
+        <select id="country" name="country" required>
+          <option value="">-- choose --</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Canada</option>
+          <option>Australia</option>
+          <option>India</option>
+          <option>Germany</option>
+          <option>France</option>
+          <option>Japan</option>
+          <option>China</option>
+          <option>Brazil</option>
+          <option>South Africa</option>
+          <option>Mexico</option>
+          <option>Italy</option>
+          <option>Spain</option>
+          <option>Singapore</option>
+          <option>Other</option>
+        </select>
+        <div class="error" id="countryError"></div>
+      </div>
+
+      <div class="row">
+        <label for="password">Password *</label>
+        <input id="password" name="password" type="password" required minlength="8" />
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <div class="row">
+        <label for="confirmPassword">Confirm password *</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" required />
+        <div class="error" id="confirmPasswordError"></div>
+      </div>
+
+      <div class="row">
+        <label for="photo">Profile photo (jpg/png, &lt; 2MB)</label>
+        <input id="photo" name="photo" type="file" accept="image/*" />
+        <div class="error" id="photoError"></div>
+      </div>
+
+      <div class="row">
+        <label for="address">Address</label>
+        <input id="address" name="address" type="text" placeholder="Enter address manually or select a suggestion" autocomplete="street-address" />
+      </div>
+
+      <!-- Structured address fields populated by Google Places (especially for US addresses) -->
+      <div class="row">
+        <label for="city">City</label>
+        <input id="city" name="city" type="text" />
+        <div class="error" id="cityError"></div>
+      </div>
+      <div class="row">
+        <label for="state">State / Province</label>
+        <input id="state" name="state" type="text" maxlength="50" />
+        <div class="error" id="stateError"></div>
+      </div>
+      <div class="row">
+        <label for="postalCode">Postal / ZIP Code</label>
+        <input id="postalCode" name="postalCode" type="text" />
+        <div class="error" id="postalCodeError"></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Register</button>
+        <button type="reset" id="resetBtn">Reset</button>
+      </div>
+
+      <div id="formMessage" class="form-message"></div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
