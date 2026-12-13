@@ -2,6 +2,8 @@
 
 Welcome! This short guide explains each field in the registration form, what counts as a valid entry, and how features like "Dark Mode" and Google Address Autocomplete work.
 
+The application is branded as **Geetanjali Students**. Use the Contact us link to send your name, email, optional phone number, and message. Contact submissions are saved in the MySQL `contact_messages` table.
+
 ## How to Use the Form
 - Open `index.html` in your browser.
 - Fill out all fields marked with * (required).

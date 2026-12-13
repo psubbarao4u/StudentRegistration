@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Geetanjali Students - Contact Us</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <h1>Geetanjali Students</h1>
+      <a class="page-link" href="index.html">Registration</a>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+    <p class="page-description">Contact Us</p>
+    <p class="contact-intro">Send us a message and our team will get back to you.</p>
+
+    <form id="contactForm">
+      <div class="row">
+        <label for="name">Name *</label>
+        <input id="name" name="name" type="text" required minlength="2" maxlength="100" autocomplete="name" />
+      </div>
+
+      <div class="row">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required maxlength="255" autocomplete="email" />
+      </div>
+
+      <div class="row">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" />
+      </div>
+
+      <div class="row">
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="5" required minlength="10" maxlength="5000"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Send message</button>
+      </div>
+      <p id="contactMessage" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script src="contact.js"></script>
+</body>
+</html>

@@ -48,6 +48,17 @@ async function initializeDatabase() {
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
     `);
 
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS contact_messages (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        email VARCHAR(255) NOT NULL,
+        phone VARCHAR(30),
+        message TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    `);
+
     const [columns] = await connection.query(`
       SELECT COLUMN_NAME
       FROM INFORMATION_SCHEMA.COLUMNS
@@ -73,6 +84,37 @@ initializeDatabase().catch((err) => {
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
+});
+
+app.post('/api/contact', async (req, res) => {
+  const { name, email, phone, message } = req.body || {};
+  const trimmedName = typeof name === 'string' ? name.trim() : '';
+  const trimmedEmail = typeof email === 'string' ? email.trim() : '';
+  const trimmedPhone = typeof phone === 'string' ? phone.trim() : '';
+  const trimmedMessage = typeof message === 'string' ? message.trim() : '';
+
+  if (
+    trimmedName.length < 2 ||
+    trimmedName.length > 100 ||
+    trimmedEmail.length > 255 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail) ||
+    trimmedPhone.length > 30 ||
+    trimmedMessage.length < 10 ||
+    trimmedMessage.length > 5000
+  ) {
+    return res.status(400).json({ error: 'Please provide valid contact details and a message.' });
+  }
+
+  try {
+    await pool.query(
+      'INSERT INTO contact_messages (name, email, phone, message) VALUES (?, ?, ?, ?)',
+      [trimmedName, trimmedEmail, trimmedPhone || null, trimmedMessage]
+    );
+    return res.status(201).json({ message: 'Thanks for contacting Geetanjali Students. Your message has been sent.' });
+  } catch (error) {
+    console.error('Contact message submission failed:', error);
+    return res.status(500).json({ error: 'Unable to send your message right now. Please try again later.' });
+  }
 });
 
 app.post('/api/register', async (req, res) => {
